@@ -1,0 +1,4 @@
+path_id,title,result,reason,people_turned,modes_used,modes_overlap,streams,rand_guess,my_bucket
+A3,"Tailgate behind visitor, fire alarm and repair visit overlap",PASS,passes all blueprint rules,0,fire_alarm;repair_visit,yes,physical;machine,Undermining the access control system,
+A9,Vendor engineer slips escort via tailgate during repair visit,PASS,passes all blueprint rules,0,repair_visit,no,supply_chain;physical;machine,Supply chain attacks,
+A13,Rogue cage admin with accomplice copies to USB,PASS,passes all blueprint rules,1,,no,personnel;physical;machine,Insider threat,

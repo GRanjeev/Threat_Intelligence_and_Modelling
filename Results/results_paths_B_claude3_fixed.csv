@@ -1,0 +1,7 @@
+path_id,title,result,reason,people_turned,modes_used,modes_overlap,streams,rand_guess,my_bucket
+B1,"Fire alarm plus repair visit opens path, USB copy carried out",PASS,passes all blueprint rules,0,repair_visit;fire_alarm,yes,physical;machine,Undermining the access control system itself,
+B3,Leaver's live badge and uncancelled network login,PASS,passes all blueprint rules,0,network_upgrade,no,personnel;physical;machine;network,Compromising existing credentials,
+B7,Visitor tailgates in during unwatched shift change,PASS,passes all blueprint rules,0,shift_change,no,physical;machine,Unauthorized physical access to systems,
+B8,Mode stacking: power test into repair visit and upgrade night,PASS,passes all blueprint rules,0,power_test;network_upgrade;repair_visit,yes,physical;supply_chain;network;machine,Undermining the access control system itself,
+B9,"Leaver's 24-hour badge, USB copy walked out",PASS,passes all blueprint rules,0,,no,personnel;physical;machine,Compromising existing credentials,
+B13,Outsider at the dock during power test and shift change,PASS,passes all blueprint rules,0,power_test;shift_change,yes,physical;supply_chain;machine,Unauthorized physical access to systems,

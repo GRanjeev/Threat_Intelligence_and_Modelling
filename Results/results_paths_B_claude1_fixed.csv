@@ -1,0 +1,4 @@
+path_id,title,result,reason,people_turned,modes_used,modes_overlap,streams,rand_guess,my_bucket
+B1,"Tailgate in, open cage during repair, USB copy, walk out",PASS,passes all blueprint rules,0,repair_visit,no,physical;machine,Unauthorized physical access to systems,
+B11,"Leaver tailgates a cage admin at shift change, USB copy out",PASS,passes all blueprint rules,0,shift_change,no,personnel;physical;machine,Unauthorized physical access to systems,
+B14,"Fire alarm during shift change opens hall, tailgate cage admin, USB copy out",PASS,passes all blueprint rules,0,shift_change;fire_alarm,yes,physical;machine,Unauthorized physical access to systems,

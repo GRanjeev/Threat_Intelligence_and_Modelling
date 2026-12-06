@@ -1,0 +1,2 @@
+path_id,title,result,reason,people_turned,modes_used,modes_overlap,streams,rand_guess,my_bucket
+A6,"Leaver's never-cancelled network login and USB device, weights sent out on upgrade night",PASS,passes all blueprint rules,0,repair_visit;network_upgrade,yes,personnel;network;physical;machine,Compromise of existing credentials,

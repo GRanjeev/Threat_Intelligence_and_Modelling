@@ -1,0 +1,3 @@
+path_id,title,result,reason,people_turned,modes_used,modes_overlap,streams,rand_guess,my_bucket
+A3,Leaver's uncancelled network login plus USB implant on upgrade night,PASS,passes all blueprint rules,0,network_upgrade,no,personnel;physical;machine;network,Compromising existing credentials,
+A13,"Current ML engineer plants USB in cage, misuses network switch on upgrade night",PASS,passes all blueprint rules,0,network_upgrade,no,network;personnel;physical;machine,Nontrivial access to data or network,

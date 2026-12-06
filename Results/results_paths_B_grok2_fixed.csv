@@ -1,0 +1,3 @@
+path_id,title,result,reason,people_turned,modes_used,modes_overlap,streams,rand_guess,my_bucket
+B2,"Leaver network login, part swap, repair visit, upgrade night",PASS,passes all blueprint rules,0,repair_visit;network_upgrade,yes,personnel;supply_chain;machine;network,Account compromise,
+B8,"ML engineer login, shift change, part swap, upgrade night",PASS,passes all blueprint rules,0,shift_change;repair_visit;network_upgrade,yes,network;physical;supply_chain;machine,Existing access,

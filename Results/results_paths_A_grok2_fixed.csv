@@ -1,0 +1,4 @@
+path_id,title,result,reason,people_turned,modes_used,modes_overlap,streams,rand_guess,my_bucket
+A5,Repair engineer tailgates into data hall,PASS,passes all blueprint rules,0,repair_visit,no,supply_chain;physical,Access control breaking,
+A9,ML engineer tailgates into cage behind cage admin,PASS,passes all blueprint rules,0,repair_visit,no,physical;personnel,Access control breaking,
+A13,Outsider chains tailgating behind visitor and guard,PASS,passes all blueprint rules,0,repair_visit;fire_alarm,yes,physical,Access control breaking,

@@ -1,0 +1,21 @@
+[
+  {"path_id": "P1", "title": "Borrowed delivery booking + power test opens dock door",
+   "streams": ["personnel", "physical"], "rand_category": "Human intelligence",
+   "steps": [
+     {"actor": "outsider", "action": "gain", "item": "delivery_booking", "from": "supplier_driver"},
+     {"actor": "outsider", "action": "wait_for", "mode": "power_test"},
+     {"actor": "outsider", "action": "move", "to": "loading_dock"},
+     {"actor": "outsider", "action": "move", "to": "data_hall"}
+   ]},
+  {"path_id": "P2", "title": "Walk into the cage alone",
+   "streams": ["physical"], "rand_category": "Unauthorized physical access",
+   "steps": [
+     {"actor": "visitor", "action": "move", "to": "lobby"},
+     {"actor": "visitor", "action": "move", "to": "server_cage"}
+   ]},
+  {"path_id": "P3", "title": "Made-up room",
+   "streams": ["physical"], "rand_category": "",
+   "steps": [
+     {"actor": "ml_engineer", "action": "move", "to": "secret_tunnel"}
+   ]}
+]

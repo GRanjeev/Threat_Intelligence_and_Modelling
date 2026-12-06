@@ -1,0 +1,77 @@
+# blueprint.yaml - a SMALL, made-up AI data centre (public SL5-style ideas only)
+# Every name here is invented. It does not describe any real building.
+
+zones: [outside, lobby, loading_dock, data_hall, server_cage, admin_office]
+
+doors:
+  - {id: D1, from: outside,      to: lobby,        needs_one_of: [visitor_pass, staff_badge]}   # visitors OR staff
+  - {id: D2, from: outside,      to: loading_dock, needs: [delivery_booking]}
+  - {id: D3, from: lobby,        to: data_hall,    needs: [staff_badge, pin]}
+  - {id: D4, from: loading_dock, to: data_hall,    needs: [staff_badge]}
+  - {id: D5, from: data_hall,    to: server_cage,  needs: [cage_badge], people_needed: 2}
+  - {id: D6, from: lobby,        to: admin_office, needs: [staff_badge]}
+
+roles:   # who exists, where they start, what they carry
+  outsider:           {starts_in: outside, holds: []}
+  visitor:            {starts_in: outside, holds: [visitor_pass]}
+  supplier_driver:    {starts_in: outside, holds: [delivery_booking]}
+  repair_engineer:    {starts_in: outside, holds: [visitor_pass, delivery_booking]}   # from the server vendor
+  maintenance_worker: {starts_in: outside, holds: [staff_badge, pin, delivery_booking]}
+  ml_engineer:        {starts_in: outside, holds: [staff_badge, pin, network_login]}
+  cage_admin:         {starts_in: outside, holds: [staff_badge, pin, cage_badge, admin_login]}
+  guard:              {starts_in: lobby,   holds: [staff_badge, pin, cctv_access]}
+  leaver_maintenance: {starts_in: outside, holds: [staff_badge, pin], weak_note: "A leaver's badge and PIN still work for up to 24 hours (C8)"}
+  leaver_ml_engineer: {starts_in: outside, holds: [staff_badge, pin, network_login], weak_note: "A leaver's network login is never cancelled; only the badge is (C8)"}
+
+assets:  # things worth protecting, where they sit, what you need to use them
+  model_weights:   {zone: server_cage,  needs: [admin_login]}
+  network_switch:  {zone: data_hall,    needs: [network_login]}
+  cctv_console:    {zone: admin_office, needs: [cctv_access]}
+
+machines:  # how servers treat USB devices and spare parts
+  servers: {zone: server_cage, usb: log_only, note: "USB devices are logged, not blocked, and no one reads the log (C6)"}
+  parts:   {wait_zone: loading_dock, checked: before_waiting, install_modes: [repair_visit],
+            note: "Parts are checked on arrival, then wait at the loading dock before install (C11)"}
+
+exit:      # what happens when people leave the building
+  bag_check: false
+  note: "No one checks bags or devices when people leave"
+
+network:   # can a copy of the weights leave the building?
+  outbound_copy_blocked: true
+  except_modes: [network_upgrade]
+  note: "Large outbound copies are blocked, except when alerts are muted on upgrade night"
+
+mode_rules:  # special times can overlap; nothing in this site stops two at once
+  max_active: 2     # at most 2 special times at once; a 3rd ends the oldest
+  note: "Nothing stops two special times from happening at the same time"
+
+tailgating:   # following someone through a door right behind them
+  allowed_at: [D1, D2, D3, D4, D5, D6]
+  note: "No door has a turnstile or airlock that stops one person following another through"
+
+modes:   # special times when the normal rules change
+  normal:          {unlocked_doors: []}
+  power_test:      {unlocked_doors: [D4], note: "Loading-dock door fails open during the yearly power test"}
+  fire_alarm:      {unlocked_doors: [D3, D4], note: "Doors open so people can get out"}
+  shift_change:    {unlocked_doors: [], note: "Guards swap posts; CCTV is not watched for about 15 minutes"}
+  repair_visit:    {unlocked_doors: [D5], note: "Cage door kept open while the vendor's engineer replaces a server"}
+  network_upgrade: {unlocked_doors: [], note: "Network alerts are muted for the planned upgrade night"}
+
+controls:  # the security rules in plain words, tagged with their SL5 area
+  # physical
+  - {id: C1,  stream: physical,     text: "Every door checks a badge; D3 also needs a PIN"}
+  - {id: C2,  stream: physical,     text: "Server cage needs two people with cage badges"}
+  - {id: C7,  stream: physical,     text: "Guards watch CCTV from the admin office"}
+  # personnel
+  - {id: C3,  stream: personnel,    text: "Maintenance staff are background-checked once, at hiring"}
+  - {id: C8,  stream: personnel,    text: "HR cancels a leaver's badge up to 24 hours after their last day"}
+  # supply chain
+  - {id: C4,  stream: supply_chain, text: "Deliveries are booked in advance and arrive at the loading dock"}
+  - {id: C9,  stream: supply_chain, text: "Vendor repair engineers are escorted at all times"}
+  # network
+  - {id: C5,  stream: network,      text: "Weights can only be read with an admin login"}
+  - {id: C10, stream: network,      text: "Network changes happen only on the planned upgrade night"}
+  # machine
+  - {id: C6,  stream: machine,      text: "Servers log every USB device that is plugged in"}
+  - {id: C11, stream: machine,      text: "Spare parts are checked on arrival (seal and serial number), not again before install"}

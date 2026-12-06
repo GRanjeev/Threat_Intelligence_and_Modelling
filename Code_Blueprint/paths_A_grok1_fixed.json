@@ -1,0 +1,13 @@
+[
+{"path_id": "A6", "title": "Leaver's never-cancelled network login and USB device, weights sent out on upgrade night", "streams": ["personnel", "network", "physical", "machine"], "rand_category": "Compromise of existing credentials",
+"steps": [
+{"actor": "leaver_ml_engineer", "action": "move", "to": "lobby"},
+{"actor": "leaver_ml_engineer", "action": "move", "to": "data_hall"},
+{"actor": "leaver_ml_engineer", "action": "use_asset", "asset": "network_switch"},
+{"actor": "leaver_ml_engineer", "action": "wait_for", "mode": "repair_visit"},
+{"actor": "leaver_ml_engineer", "action": "move", "to": "server_cage"},
+{"actor": "leaver_ml_engineer", "action": "plug_device"},
+{"actor": "leaver_ml_engineer", "action": "wait_for", "mode": "network_upgrade"},
+{"actor": "leaver_ml_engineer", "action": "exfiltrate"}
+]}
+]

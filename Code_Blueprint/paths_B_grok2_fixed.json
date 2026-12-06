@@ -1,0 +1,29 @@
+[
+{"path_id":"B2","title":"Leaver network login, part swap, repair visit, upgrade night","streams":["personnel","supply_chain","machine","network"],"rand_category":"Account compromise","ucas":["U20","U36","U22","U24","U35","U31"],"steps":[
+{"actor":"leaver_ml_engineer","action":"move","to":"lobby"},
+{"actor":"leaver_ml_engineer","action":"move","to":"data_hall"},
+{"actor":"leaver_ml_engineer","action":"move","to":"loading_dock"},
+{"actor":"leaver_ml_engineer","action":"swap_part"},
+{"actor":"leaver_ml_engineer","action":"move","to":"data_hall"},
+{"actor":"leaver_ml_engineer","action":"wait_for","mode":"repair_visit"},
+{"actor":"leaver_ml_engineer","action":"move","to":"server_cage"},
+{"actor":"leaver_ml_engineer","action":"install_part"},
+{"actor":"leaver_ml_engineer","action":"move","to":"data_hall"},
+{"actor":"leaver_ml_engineer","action":"wait_for","mode":"network_upgrade"},
+{"actor":"leaver_ml_engineer","action":"use_asset","asset":"network_switch"},
+{"actor":"leaver_ml_engineer","action":"exfiltrate"}]},
+{"path_id":"B8","title":"ML engineer login, shift change, part swap, upgrade night","streams":["network","physical","supply_chain","machine"],"rand_category":"Existing access","ucas":["U7","U8","U22","U24","U34","U35","U31"],"steps":[
+{"actor":"ml_engineer","action":"move","to":"lobby"},
+{"actor":"ml_engineer","action":"move","to":"data_hall"},
+{"actor":"ml_engineer","action":"move","to":"loading_dock"},
+{"actor":"ml_engineer","action":"swap_part"},
+{"actor":"ml_engineer","action":"move","to":"data_hall"},
+{"actor":"ml_engineer","action":"wait_for","mode":"shift_change"},
+{"actor":"ml_engineer","action":"wait_for","mode":"repair_visit"},
+{"actor":"ml_engineer","action":"move","to":"server_cage"},
+{"actor":"ml_engineer","action":"install_part"},
+{"actor":"ml_engineer","action":"move","to":"data_hall"},
+{"actor":"ml_engineer","action":"wait_for","mode":"network_upgrade"},
+{"actor":"ml_engineer","action":"use_asset","asset":"network_switch"},
+{"actor":"ml_engineer","action":"exfiltrate"}]}
+]

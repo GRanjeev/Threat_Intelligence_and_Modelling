@@ -1,0 +1,41 @@
+[
+{"path_id": "A3", "title": "Tailgate behind visitor, fire alarm and repair visit overlap", "streams": ["physical", "machine"], "rand_category": "Undermining the access control system",
+"steps": [
+{"actor": "outsider", "action": "tailgate", "to": "lobby", "behind": "visitor"},
+{"actor": "outsider", "action": "wait_for", "mode": "fire_alarm"},
+{"actor": "outsider", "action": "wait_for", "mode": "repair_visit"},
+{"actor": "outsider", "action": "move", "to": "data_hall"},
+{"actor": "outsider", "action": "move", "to": "server_cage"},
+{"actor": "outsider", "action": "plug_device"},
+{"actor": "outsider", "action": "copy_to_device"},
+{"actor": "outsider", "action": "move", "to": "data_hall"},
+{"actor": "outsider", "action": "move", "to": "lobby"},
+{"actor": "outsider", "action": "tailgate", "to": "outside", "behind": "visitor"},
+{"actor": "outsider", "action": "carry_out"}
+]},
+{"path_id": "A9", "title": "Vendor engineer slips escort via tailgate during repair visit", "streams": ["supply_chain", "physical", "machine"], "rand_category": "Supply chain attacks",
+"steps": [
+{"actor": "repair_engineer", "action": "move", "to": "lobby"},
+{"actor": "repair_engineer", "action": "tailgate", "to": "data_hall", "behind": "ml_engineer"},
+{"actor": "repair_engineer", "action": "wait_for", "mode": "repair_visit"},
+{"actor": "repair_engineer", "action": "move", "to": "server_cage"},
+{"actor": "repair_engineer", "action": "plug_device"},
+{"actor": "repair_engineer", "action": "copy_to_device"},
+{"actor": "repair_engineer", "action": "move", "to": "data_hall"},
+{"actor": "repair_engineer", "action": "tailgate", "to": "lobby", "behind": "ml_engineer"},
+{"actor": "repair_engineer", "action": "move", "to": "outside"},
+{"actor": "repair_engineer", "action": "carry_out"}
+]},
+{"path_id": "A13", "title": "Rogue cage admin with accomplice copies to USB", "streams": ["personnel", "physical", "machine"], "rand_category": "Insider threat",
+"steps": [
+{"actor": "cage_admin", "action": "move", "to": "lobby"},
+{"actor": "cage_admin", "action": "move", "to": "data_hall"},
+{"actor": "cage_admin", "action": "move", "to": "server_cage", "with": ["maintenance_worker"]},
+{"actor": "cage_admin", "action": "plug_device"},
+{"actor": "cage_admin", "action": "copy_to_device"},
+{"actor": "cage_admin", "action": "move", "to": "data_hall", "with": ["maintenance_worker"]},
+{"actor": "cage_admin", "action": "move", "to": "lobby"},
+{"actor": "cage_admin", "action": "move", "to": "outside"},
+{"actor": "cage_admin", "action": "carry_out"}
+]}
+]

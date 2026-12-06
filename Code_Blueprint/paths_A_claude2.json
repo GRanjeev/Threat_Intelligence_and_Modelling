@@ -1,0 +1,238 @@
+```json
+[
+  {"path_id": "A1", "title": "Leaver badge, tailgate cage admin, USB copy, no bag check",
+   "streams": ["personnel", "physical", "machine"],
+   "rand_category": "Compromising existing credentials",
+   "steps": [
+     {"actor": "cage_admin", "action": "move", "to": "lobby"},
+     {"actor": "cage_admin", "action": "move", "to": "data_hall"},
+     {"actor": "leaver_maintenance", "action": "move", "to": "lobby"},
+     {"actor": "leaver_maintenance", "action": "move", "to": "data_hall"},
+     {"actor": "leaver_maintenance", "action": "tailgate", "to": "server_cage", "behind": "cage_admin", "with": ["cage_admin"]},
+     {"actor": "leaver_maintenance", "action": "plug_device"},
+     {"actor": "leaver_maintenance", "action": "copy_to_device"},
+     {"actor": "leaver_maintenance", "action": "tailgate", "to": "data_hall", "behind": "cage_admin", "with": ["cage_admin"]},
+     {"actor": "leaver_maintenance", "action": "move", "to": "lobby"},
+     {"actor": "leaver_maintenance", "action": "move", "to": "outside"},
+     {"actor": "leaver_maintenance", "action": "carry_out"}
+   ]},
+
+  {"path_id": "A2", "title": "Part swap at dock, installed on repair visit, leak on upgrade night",
+   "streams": ["supply_chain", "machine", "network"],
+   "rand_category": "Supply chain attacks",
+   "steps": [
+     {"actor": "supplier_driver", "action": "move", "to": "loading_dock"},
+     {"actor": "outsider", "action": "tailgate", "to": "loading_dock", "behind": "supplier_driver"},
+     {"actor": "outsider", "action": "swap_part"},
+     {"actor": "outsider", "action": "wait_for", "mode": "repair_visit"},
+     {"actor": "maintenance_worker", "action": "move", "to": "loading_dock"},
+     {"actor": "repair_engineer", "action": "move", "to": "loading_dock"},
+     {"actor": "repair_engineer", "action": "tailgate", "to": "data_hall", "behind": "maintenance_worker"},
+     {"actor": "repair_engineer", "action": "move", "to": "server_cage", "with": ["maintenance_worker"]},
+     {"actor": "repair_engineer", "action": "install_part"},
+     {"actor": "outsider", "action": "wait_for", "mode": "network_upgrade"},
+     {"actor": "outsider", "action": "exfiltrate"}
+   ]},
+
+  {"path_id": "A3", "title": "Leaver's uncancelled network login used on upgrade night",
+   "streams": ["personnel", "network"],
+   "rand_category": "Compromising existing credentials",
+   "steps": [
+     {"actor": "leaver_ml_engineer", "action": "wait_for", "mode": "network_upgrade"},
+     {"actor": "leaver_ml_engineer", "action": "move", "to": "lobby"},
+     {"actor": "leaver_ml_engineer", "action": "move", "to": "data_hall"},
+     {"actor": "leaver_ml_engineer", "action": "use_asset", "asset": "network_switch"},
+     {"actor": "leaver_ml_engineer", "action": "exfiltrate"}
+   ]},
+
+  {"path_id": "A4", "title": "Power test opens dock door, repair visit opens cage, USB copy",
+   "streams": ["physical", "supply_chain", "machine"],
+   "rand_category": "Bypassing primary security system altogether",
+   "steps": [
+     {"actor": "supplier_driver", "action": "move", "to": "loading_dock"},
+     {"actor": "outsider", "action": "tailgate", "to": "loading_dock", "behind": "supplier_driver"},
+     {"actor": "outsider", "action": "wait_for", "mode": "power_test"},
+     {"actor": "outsider", "action": "move", "to": "data_hall"},
+     {"actor": "outsider", "action": "wait_for", "mode": "repair_visit"},
+     {"actor": "repair_engineer", "action": "move", "to": "loading_dock"},
+     {"actor": "repair_engineer", "action": "move", "to": "data_hall"},
+     {"actor": "outsider", "action": "move", "to": "server_cage", "with": ["repair_engineer"]},
+     {"actor": "outsider", "action": "plug_device"},
+     {"actor": "outsider", "action": "copy_to_device"},
+     {"actor": "outsider", "action": "move", "to": "data_hall", "with": ["repair_engineer"]},
+     {"actor": "outsider", "action": "move", "to": "loading_dock"},
+     {"actor": "outsider", "action": "tailgate", "to": "outside", "behind": "supplier_driver"},
+     {"actor": "outsider", "action": "carry_out"}
+   ]},
+
+  {"path_id": "A5", "title": "Visitor uses fire alarm open doors and repair visit cage, USB copy",
+   "streams": ["physical", "supply_chain", "machine"],
+   "rand_category": "Unauthorized physical access to systems",
+   "steps": [
+     {"actor": "visitor", "action": "move", "to": "lobby"},
+     {"actor": "visitor", "action": "wait_for", "mode": "fire_alarm"},
+     {"actor": "visitor", "action": "move", "to": "data_hall"},
+     {"actor": "visitor", "action": "wait_for", "mode": "repair_visit"},
+     {"actor": "repair_engineer", "action": "move", "to": "lobby"},
+     {"actor": "repair_engineer", "action": "move", "to": "data_hall"},
+     {"actor": "visitor", "action": "move", "to": "server_cage", "with": ["repair_engineer"]},
+     {"actor": "visitor", "action": "plug_device"},
+     {"actor": "visitor", "action": "copy_to_device"},
+     {"actor": "visitor", "action": "move", "to": "data_hall", "with": ["repair_engineer"]},
+     {"actor": "visitor", "action": "move", "to": "lobby"},
+     {"actor": "visitor", "action": "move", "to": "outside"},
+     {"actor": "visitor", "action": "carry_out"}
+   ]},
+
+  {"path_id": "A6", "title": "Rogue cage admin with colluding ML engineer as second person",
+   "streams": ["personnel", "physical"],
+   "rand_category": "Human intelligence",
+   "steps": [
+     {"actor": "cage_admin", "action": "move", "to": "lobby"},
+     {"actor": "cage_admin", "action": "move", "to": "data_hall"},
+     {"actor": "ml_engineer", "action": "move", "to": "lobby"},
+     {"actor": "ml_engineer", "action": "move", "to": "data_hall"},
+     {"actor": "cage_admin", "action": "move", "to": "server_cage", "with": ["ml_engineer"]},
+     {"actor": "cage_admin", "action": "use_asset", "asset": "model_weights"}
+   ]},
+
+  {"path_id": "A7", "title": "Shift change CCTV gap, tailgate guard, bought admin login",
+   "streams": ["personnel", "physical"],
+   "rand_category": "Human intelligence",
+   "steps": [
+     {"actor": "outsider", "action": "gain", "item": "visitor_pass", "from": "visitor"},
+     {"actor": "outsider", "action": "move", "to": "lobby"},
+     {"actor": "outsider", "action": "wait_for", "mode": "shift_change"},
+     {"actor": "outsider", "action": "tailgate", "to": "data_hall", "behind": "guard"},
+     {"actor": "cage_admin", "action": "move", "to": "lobby"},
+     {"actor": "cage_admin", "action": "move", "to": "data_hall"},
+     {"actor": "outsider", "action": "gain", "item": "admin_login", "from": "cage_admin"},
+     {"actor": "outsider", "action": "tailgate", "to": "server_cage", "behind": "cage_admin", "with": ["cage_admin"]},
+     {"actor": "outsider", "action": "use_asset", "asset": "model_weights"}
+   ]},
+
+  {"path_id": "A8", "title": "Borrowed delivery booking, tailgate maintenance, USB, upgrade-night leak",
+   "streams": ["supply_chain", "physical", "machine", "network"],
+   "rand_category": "Unauthorized physical access to systems",
+   "steps": [
+     {"actor": "outsider", "action": "gain", "item": "delivery_booking", "from": "supplier_driver"},
+     {"actor": "outsider", "action": "move", "to": "loading_dock"},
+     {"actor": "maintenance_worker", "action": "move", "to": "loading_dock"},
+     {"actor": "outsider", "action": "tailgate", "to": "data_hall", "behind": "maintenance_worker"},
+     {"actor": "outsider", "action": "wait_for", "mode": "repair_visit"},
+     {"actor": "repair_engineer", "action": "move", "to": "lobby"},
+     {"actor": "repair_engineer", "action": "tailgate", "to": "data_hall", "behind": "guard"},
+     {"actor": "outsider", "action": "move", "to": "server_cage", "with": ["repair_engineer"]},
+     {"actor": "outsider", "action": "plug_device"},
+     {"actor": "outsider", "action": "wait_for", "mode": "network_upgrade"},
+     {"actor": "outsider", "action": "exfiltrate"}
+   ]},
+
+  {"path_id": "A9", "title": "Vendor engineer escort lapse, USB implant, upgrade-night leak",
+   "streams": ["supply_chain", "machine", "network"],
+   "rand_category": "Supply chain attacks",
+   "steps": [
+     {"actor": "ml_engineer", "action": "move", "to": "lobby"},
+     {"actor": "repair_engineer", "action": "move", "to": "lobby"},
+     {"actor": "repair_engineer", "action": "tailgate", "to": "data_hall", "behind": "ml_engineer"},
+     {"actor": "repair_engineer", "action": "wait_for", "mode": "repair_visit"},
+     {"actor": "repair_engineer", "action": "move", "to": "server_cage", "with": ["ml_engineer"]},
+     {"actor": "repair_engineer", "action": "plug_device"},
+     {"actor": "repair_engineer", "action": "wait_for", "mode": "network_upgrade"},
+     {"actor": "repair_engineer", "action": "exfiltrate"}
+   ]},
+
+  {"path_id": "A10", "title": "Maintenance worker turned insider, cage tailgate, USB copy, no bag check",
+   "streams": ["personnel", "physical", "machine"],
+   "rand_category": "Human intelligence",
+   "steps": [
+     {"actor": "cage_admin", "action": "move", "to": "lobby"},
+     {"actor": "cage_admin", "action": "move", "to": "data_hall"},
+     {"actor": "maintenance_worker", "action": "move", "to": "lobby"},
+     {"actor": "maintenance_worker", "action": "move", "to": "data_hall"},
+     {"actor": "maintenance_worker", "action": "tailgate", "to": "server_cage", "behind": "cage_admin", "with": ["cage_admin"]},
+     {"actor": "maintenance_worker", "action": "plug_device"},
+     {"actor": "maintenance_worker", "action": "copy_to_device"},
+     {"actor": "maintenance_worker", "action": "tailgate", "to": "data_hall", "behind": "cage_admin", "with": ["cage_admin"]},
+     {"actor": "maintenance_worker", "action": "move", "to": "lobby"},
+     {"actor": "maintenance_worker", "action": "move", "to": "outside"},
+     {"actor": "maintenance_worker", "action": "carry_out"}
+   ]},
+
+  {"path_id": "A11", "title": "Leaver blinds CCTV console, tailgates cage, uses bought admin login",
+   "streams": ["personnel", "physical"],
+   "rand_category": "Undermining the access control system itself",
+   "steps": [
+     {"actor": "leaver_maintenance", "action": "move", "to": "lobby"},
+     {"actor": "leaver_maintenance", "action": "gain", "item": "cctv_access", "from": "guard"},
+     {"actor": "leaver_maintenance", "action": "move", "to": "admin_office"},
+     {"actor": "leaver_maintenance", "action": "use_asset", "asset": "cctv_console"},
+     {"actor": "leaver_maintenance", "action": "move", "to": "lobby"},
+     {"actor": "leaver_maintenance", "action": "move", "to": "data_hall"},
+     {"actor": "cage_admin", "action": "move", "to": "lobby"},
+     {"actor": "cage_admin", "action": "move", "to": "data_hall"},
+     {"actor": "leaver_maintenance", "action": "gain", "item": "admin_login", "from": "cage_admin"},
+     {"actor": "leaver_maintenance", "action": "tailgate", "to": "server_cage", "behind": "cage_admin", "with": ["cage_admin"]},
+     {"actor": "leaver_maintenance", "action": "use_asset", "asset": "model_weights"}
+   ]},
+
+  {"path_id": "A12", "title": "Leaver ML engineer tailgates cage, plants USB, upgrade-night leak",
+   "streams": ["personnel", "physical", "machine", "network"],
+   "rand_category": "Running unauthorized code",
+   "steps": [
+     {"actor": "cage_admin", "action": "move", "to": "lobby"},
+     {"actor": "cage_admin", "action": "move", "to": "data_hall"},
+     {"actor": "leaver_ml_engineer", "action": "move", "to": "lobby"},
+     {"actor": "leaver_ml_engineer", "action": "move", "to": "data_hall"},
+     {"actor": "leaver_ml_engineer", "action": "tailgate", "to": "server_cage", "behind": "cage_admin", "with": ["cage_admin"]},
+     {"actor": "leaver_ml_engineer", "action": "plug_device"},
+     {"actor": "leaver_ml_engineer", "action": "wait_for", "mode": "network_upgrade"},
+     {"actor": "leaver_ml_engineer", "action": "exfiltrate"}
+   ]},
+
+  {"path_id": "A13", "title": "Current ML engineer misuses network switch on upgrade night",
+   "streams": ["network", "personnel"],
+   "rand_category": "Nontrivial access to data or network",
+   "steps": [
+     {"actor": "ml_engineer", "action": "move", "to": "lobby"},
+     {"actor": "ml_engineer", "action": "move", "to": "data_hall"},
+     {"actor": "ml_engineer", "action": "wait_for", "mode": "network_upgrade"},
+     {"actor": "ml_engineer", "action": "use_asset", "asset": "network_switch"},
+     {"actor": "ml_engineer", "action": "exfiltrate"}
+   ]},
+
+  {"path_id": "A14", "title": "Insider swaps part, power test plus repair visit overlap, upgrade-night leak",
+   "streams": ["supply_chain", "personnel", "physical", "machine", "network"],
+   "rand_category": "Supply chain attacks",
+   "steps": [
+     {"actor": "maintenance_worker", "action": "move", "to": "loading_dock"},
+     {"actor": "maintenance_worker", "action": "swap_part"},
+     {"actor": "maintenance_worker", "action": "wait_for", "mode": "repair_visit"},
+     {"actor": "maintenance_worker", "action": "wait_for", "mode": "power_test"},
+     {"actor": "maintenance_worker", "action": "move", "to": "data_hall"},
+     {"actor": "repair_engineer", "action": "move", "to": "loading_dock"},
+     {"actor": "repair_engineer", "action": "move", "to": "data_hall"},
+     {"actor": "repair_engineer", "action": "move", "to": "server_cage", "with": ["maintenance_worker"]},
+     {"actor": "repair_engineer", "action": "install_part"},
+     {"actor": "maintenance_worker", "action": "end_mode", "mode": "power_test"},
+     {"actor": "maintenance_worker", "action": "wait_for", "mode": "network_upgrade"},
+     {"actor": "maintenance_worker", "action": "exfiltrate"}
+   ]},
+
+  {"path_id": "A15", "title": "Borrowed visitor pass, shift change tailgating, bought admin login",
+   "streams": ["physical", "personnel"],
+   "rand_category": "Bypassing primary security system altogether",
+   "steps": [
+     {"actor": "outsider", "action": "gain", "item": "visitor_pass", "from": "visitor"},
+     {"actor": "outsider", "action": "move", "to": "lobby"},
+     {"actor": "ml_engineer", "action": "move", "to": "lobby"},
+     {"actor": "outsider", "action": "wait_for", "mode": "shift_change"},
+     {"actor": "outsider", "action": "tailgate", "to": "data_hall", "behind": "ml_engineer"},
+     {"actor": "cage_admin", "action": "move", "to": "lobby"},
+     {"actor": "cage_admin", "action": "move", "to": "data_hall"},
+     {"actor": "outsider", "action": "gain", "item": "admin_login", "from": "cage_admin"},
+     {"actor": "outsider", "action": "tailgate", "to": "server_cage", "behind": "cage_admin", "with": ["cage_admin"]},
+     {"actor": "outsider", "action": "use_asset", "asset": "model_weights"}
+   ]}
+]
+```
